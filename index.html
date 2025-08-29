@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Budget Burndown</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>DiGi Jr Budget Burndown</h1>
+        <p>Track your semester budget and visualize monthly expenses</p>
+      </header>
+
+      <main>
+        <section class="input-section">
+          <h2>Budget Information</h2>
+
+          <div class="form-group">
+            <label for="startingBalance">Starting Balance ($)</label>
+            <input
+              type="number"
+              id="startingBalance"
+              value="4970"
+              min="0"
+              step="0.01"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="months">Number of Months</label>
+            <input type="number" id="months" value="6" min="1" max="12" />
+          </div>
+
+          <h3>Monthly Expenses</h3>
+
+          <div class="expense-grid">
+            <div class="form-group">
+              <label for="rent">Rent ($)</label>
+              <input type="number" id="rent" value="750" min="0" step="0.01" />
+            </div>
+
+            <div class="form-group">
+              <label for="insurance">Insurance ($)</label>
+              <input
+                type="number"
+                id="insurance"
+                value="100"
+                min="0"
+                step="0.01"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="gym">Gym ($)</label>
+              <input type="number" id="gym" value="30" min="0" step="0.01" />
+            </div>
+
+            <div class="form-group">
+              <label for="food">Food ($)</label>
+              <input type="number" id="food" value="300" min="0" step="0.01" />
+            </div>
+
+            <div class="form-group">
+              <label for="gas">Gas ($)</label>
+              <input type="number" id="gas" value="80" min="0" step="0.01" />
+            </div>
+
+            <div class="form-group">
+              <label for="misc">Miscellaneous ($)</label>
+              <input type="number" id="misc" value="100" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <button id="calculateBtn" class="calculate-btn">Update Chart</button>
+        </section>
+
+        <section class="chart-section">
+          <div class="chart-container">
+            <canvas id="burndownChart"></canvas>
+          </div>
+
+          <div class="summary" id="summary">
+            <div class="summary-item">
+              <span class="summary-label">Total Monthly Expenses:</span>
+              <span class="summary-value" id="monthlyTotal">$0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Final Balance:</span>
+              <span class="summary-value" id="finalBalance">$0</span>
+            </div>
+            <div
+              class="summary-item warning"
+              id="warningMessage"
+              style="display: none"
+            >
+              <span class="warning-text"
+                >⚠️ Budget will run out before the end of the period!</span
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
